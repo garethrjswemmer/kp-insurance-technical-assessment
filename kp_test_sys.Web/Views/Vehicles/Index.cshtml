@@ -1,0 +1,55 @@
+@model kp_test_sys.Web.ViewModels.ManageVehiclesViewModel
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Policies</h2>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        ← Back to Dashboard
+    </a>
+</div>
+@{
+    ViewData["Title"] = "Manage Vehicles";
+}
+
+<div class="container mt-5">
+    <h2 class="fw-bold mb-4">Vehicles for @Model.ClientName</h2>
+
+    <a asp-controller="Vehicles"
+       asp-action="Create"
+       asp-route-userId="@Model.UserId"
+       class="btn btn-warning mb-3">
+        + Add Vehicle
+    </a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Make</th>
+                <th>Model</th>
+                <th>Year</th>
+                <th>Registration</th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (Model.Vehicles != null && Model.Vehicles.Any())
+        {
+            foreach (var vehicle in Model.Vehicles)
+            {
+                <tr>
+                    <td>@vehicle.Make</td>
+                    <td>@vehicle.Model</td>
+                    <td>@vehicle.Year</td>
+                    <td>@vehicle.RegistrationNumber</td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-muted">No vehicles found.</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,21 @@
+# Build folders
+bin/
+obj/
+
+# Rider / VS / VS Code
+.vs/
+.vscode/
+
+# SQLite database file
+*.db
+
+# User-specific files
+*.user
+*.suo
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db

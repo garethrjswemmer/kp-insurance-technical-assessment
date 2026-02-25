@@ -1,0 +1,53 @@
+@model List<kp_test_sys.Web.ViewModels.UserViewModel>
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold">Policies</h2>
+
+    <a asp-controller="Home"
+       asp-action="Index"
+       class="btn btn-outline-secondary">
+        ← Back to Dashboard
+    </a>
+</div>
+@{
+    ViewData["Title"] = "Manage Clients";
+}
+
+<div class="container mt-5">
+    <h2 class="fw-bold mb-4">Clients</h2>
+    
+    <a asp-controller="Users" asp-action="Create" class="btn btn-warning mb-3">
+        + Add Client
+    </a>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Policy Holder</th>
+                <th>Email</th>
+                <th>ID Number</th>
+                <th>Vehicles</th>
+            </tr>
+        </thead>
+        <tbody>
+        @if (Model != null)
+        {
+            foreach (var user in Model)
+            {
+                <tr>
+                    <td>@user.FirstName @user.LastName</td>
+                    <td>@user.Email</td>
+                    <td>@user.IdNumber</td>
+                    <td>
+                        <a class="btn btn-sm btn-outline-primary"
+                           asp-controller="Vehicles"
+                           asp-action="Index"
+                           asp-route-userId="@user.Id">
+                            Manage Vehicles
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        </tbody>
+    </table>
+</div>
